@@ -66,7 +66,13 @@ for i in range(acccounts):
         .click()\
         .perform()
     print(f'Account {i+1} entering game...')
-    sleep(20)  # loading...
-    print(f'Account {i+1} login completed')
+    # Wait for the daily monthly card popup to load after sign-in.
+    sleep(80)
+    ActionChains(driver)\
+        .move_to_element_with_offset(screen, 200, 60)\
+        .click()\
+        .perform()
+    print(f'Account {i+1}: clicked the monthly card claim position')
+    sleep(20)  # allow the game to process the claim
 
     driver.quit()
